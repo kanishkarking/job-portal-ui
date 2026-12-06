@@ -130,8 +130,8 @@ const JobApplicants = () => {
           return {
             applicationId: app.id,
             applicant: {
-              name: app.userName,
-              email: app.userEmail,
+              name: app.applicantName || app.userName || 'Unknown Applicant',
+              email: app.applicantEmail || app.userEmail || '',
               title: profile?.jobTitle || 'Not specified',
               phone: app.userMobileNumber || 'Not provided',
               location: profile?.location || 'Not specified',
@@ -406,7 +406,7 @@ const JobApplicants = () => {
                       <div className="flex items-start space-x-4">
                         <div className="w-12 h-12 bg-gradient-to-br from-primary-600 to-purple-600 dark:from-primary-500 dark:to-purple-500 rounded-full flex items-center justify-center">
                           <span className="text-white font-bold text-lg">
-                            {application.applicant.name.charAt(0).toUpperCase()}
+                            {application.applicant.name?.charAt(0)?.toUpperCase() || '?'}
                           </span>
                         </div>
                         <div>
@@ -489,7 +489,7 @@ const JobApplicants = () => {
               <div className="text-center mb-6">
                 <div className="w-16 h-16 bg-gradient-to-br from-primary-600 to-purple-600 dark:from-primary-500 dark:to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-white font-bold text-2xl">
-                    {selectedApplicant.name.charAt(0).toUpperCase()}
+                    {selectedApplicant.name?.charAt(0)?.toUpperCase() || '?'}
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{selectedApplicant.name}</h3>
