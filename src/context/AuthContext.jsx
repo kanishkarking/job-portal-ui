@@ -150,13 +150,12 @@ export const AuthProvider = ({ children }) => {
     setIsLoading(false);
   }, []);
 
-  // Save user to localStorage whenever user changes
+  // Save user to localStorage whenever user changes.
+  // Clearing is handled explicitly by logout() and the load effect; doing it
+  // here would wipe the stored session on first mount, while user is still null.
   useEffect(() => {
     if (user) {
       localStorage.setItem('jobPortalUser', JSON.stringify(user));
-    } else {
-      localStorage.removeItem('jobPortalUser');
-      localStorage.removeItem('authToken');
     }
   }, [user]);
 
