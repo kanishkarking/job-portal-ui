@@ -40,20 +40,25 @@ const CompanyManagement = () => {
 
       const dataToSend = {
         ...formData,
-        rating: formData.rating ? parseFloat(formData.rating) : null,
+        rating: formData.rating ? parseFloat(formData.rating) : 0,
         founded: formData.founded ? parseInt(formData.founded) : null,
         employees: formData.employees ? parseInt(formData.employees) : null
       };
+
+      const locationsArray = String(dataToSend.locations || '')
+        .split(',')
+        .map(l => l.trim())
+        .filter(Boolean);
 
       // Store company changes in localStorage
       const overrides = JSON.parse(localStorage.getItem('companiesOverrides') || '{}');
 
       if (companyId) {
-        overrides[companyId] = { ...overrides[companyId], ...dataToSend };
+        overrides[companyId] = { ...overrides[companyId], ...dataToSend, locations: locationsArray };
         setSuccess('Company updated successfully');
       } else {
         const newId = Date.now();
-        overrides[newId] = { id: newId, ...dataToSend, locations: dataToSend.locations ? dataToSend.locations.split(',').map(l => l.trim()) : [] };
+        overrides[newId] = { id: newId, ...dataToSend, locations: locationsArray };
         setSuccess('Company created successfully');
       }
 
@@ -63,7 +68,7 @@ const CompanyManagement = () => {
       setEditingCompanyId(null);
       setIsAddingNew(false);
 
-      await refetch();
+      await refetch(true);
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
       console.error('Error saving company:', err);
@@ -83,7 +88,7 @@ const CompanyManagement = () => {
       industry: company.industry || '',
       size: company.size || '',
       rating: company.rating || '',
-      locations: company.locations || '',
+      locations: Array.isArray(company.locations) ? company.locations.join(', ') : (company.locations || ''),
       founded: company.founded || '',
       description: company.description || '',
       employees: company.employees || '',
@@ -120,10 +125,14 @@ const CompanyManagement = () => {
       deleted.push(deleteConfirmation.id);
       localStorage.setItem('deletedCompanyIds', JSON.stringify(deleted));
 
+      const overrides = JSON.parse(localStorage.getItem('companiesOverrides') || '{}');
+      delete overrides[deleteConfirmation.id];
+      localStorage.setItem('companiesOverrides', JSON.stringify(overrides));
+
       setSuccess('Company deleted successfully');
       setDeleteConfirmation(null);
 
-      await refetch();
+      await refetch(true);
     } catch (err) {
       console.error('Error deleting company:', err);
       setError(err.message || 'Failed to delete company');
