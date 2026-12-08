@@ -158,6 +158,7 @@ const Footer = () => {
               </a>
               <Link
                 to="/contact"
+                title="Get in touch with our support team for assistance, queries, or feedback."
                 className="group relative hover:text-white transition-colors duration-300"
               >
                 <span className="relative z-10">Contact Us</span>
